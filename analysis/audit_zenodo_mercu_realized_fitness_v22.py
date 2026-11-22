@@ -113,6 +113,44 @@ def analyze_zip(raw):
             "fraction_negative":round(sum(x<0 for x in deltas)/len(deltas),8) if deltas else None,
             "fraction_zero":round(sum(x==0 for x in deltas)/len(deltas),8) if deltas else None
         }
+    # V23: rank individuals within each source population by observed sex
+    # allocation. Grouping is descriptive; never treat assumed delta as field data.
+    sex_by_key={(normalize_population(x["Population"]),x["ID"].strip()):x for x in sex}
+    population_groups=defaultdict(list)
+    for key,row in sex_by_key.items():
+        g=number(row["Realized_G"])
+        if g is not None:
+            population_groups[key[0]].append((g,key))
+    allocation_groups={}
+    for population, ranked in sorted(population_groups.items()):
+        ranked.sort(key=lambda x:(x[0],x[1]))
+        n=len(ranked)
+        for rank,(g,key) in enumerate(ranked):
+            # Fixed equal-count within-population tertiles, rank tie broken by ID.
+            allocation_groups[key]=(population, min(2,3*rank//n),g)
+    stratified={}
+    for pop in sorted(population_groups):
+        for tier in range(3):
+            records=[]
+            for key,(p,tier_id,g) in allocation_groups.items():
+                if p!=pop or tier_id!=tier:
+                    continue
+                low=number(by_mother[key]["ID=0"]["Total_fitness"])
+                high=number(by_mother[key]["ID=1"]["Total_fitness"])
+                if low is not None and high is not None:
+                    records.append((g,low,high))
+            label=f"{pop}_sex_allocation_tertile_{tier+1}"
+            stratified[label]={
+                "n_complete":len(records),
+                "realized_G_min":round(min(x[0] for x in records),8) if records else None,
+                "realized_G_max":round(max(x[0] for x in records),8) if records else None,
+                "mean_total_fitness_scenario_0":round(statistics.mean(x[1] for x in records),8) if records else None,
+                "mean_total_fitness_scenario_1":round(statistics.mean(x[2] for x in records),8) if records else None,
+                "mean_paired_delta_1_minus_0":round(statistics.mean(x[2]-x[1] for x in records),8) if records else None,
+                "fraction_paired_delta_negative":round(sum(x[2]<x[1] for x in records)/len(records),8) if records else None
+            }
+    if len(stratified)!=9:
+        raise ValueError("Expected three allocation strata in each of three source populations")
     return {
         "schema":"SLK_MERCURIALIS_2025_ORIGINAL_FITNESS_DESCRIPTIVE_V22",
         "paper_doi":"10.1111/nph.70356",
@@ -140,6 +178,7 @@ def analyze_zip(raw):
         },
         "fitness_scenarios":scenarios,
         "paired_scenario_1_minus_0":paired,
+        "v23_population_stratified_realized_G_tertiles":stratified,
         "limits":[
             "Original 3G_ID01.csv includes multiple assumed inbreeding scenarios; rows are not independent plants.",
             "Do not claim any actual offspring survival or natural inbreeding depression was measured.",
