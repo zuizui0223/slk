@@ -149,8 +149,8 @@ def analyze_zip(raw):
                 "mean_paired_delta_1_minus_0":round(statistics.mean(x[2]-x[1] for x in records),8) if records else None,
                 "fraction_paired_delta_negative":round(sum(x[2]<x[1] for x in records)/len(records),8) if records else None
             }
-    if len(stratified)!=9:
-        raise ValueError("Expected three allocation strata in each of three source populations")
+    if len(stratified)!=3*len(population_groups):
+        raise ValueError("Expected three allocation strata in each source population")
     return {
         "schema":"SLK_MERCURIALIS_2025_ORIGINAL_FITNESS_DESCRIPTIVE_V22",
         "paper_doi":"10.1111/nph.70356",
