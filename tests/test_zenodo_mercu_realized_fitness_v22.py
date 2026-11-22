@@ -39,6 +39,11 @@ class RealFitnessSourceAudit(unittest.TestCase):
         self.assertEqual(result["fitness_scenarios"]["ID=1"]["total_fitness"]["mean"],13.5)
         self.assertEqual(result["paired_scenario_1_minus_0"]["Total_fitness"]["n_complete_mothers"],2)
         self.assertEqual(result["paired_scenario_1_minus_0"]["Total_fitness"]["mean_scenario_1_minus_0"],-2.5)
+        strata=result["v23_population_stratified_realized_G_tertiles"]
+        self.assertEqual(len(strata),3)
+        self.assertEqual(sum(v["n_complete"] for v in strata.values()),2)
+        self.assertEqual(strata["P1_sex_allocation_tertile_1"]["mean_paired_delta_1_minus_0"],-3.0)
+
     def test_no_p_values_or_natural_inbreeding_depression_claim(self):
         r=analyze_zip(archive())
         self.assertNotIn("p_value",r)
