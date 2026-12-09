@@ -1,0 +1,214 @@
+{
+  "schema": "SLK_V24_SOURCE_FROZEN_TERTILE_CONTRASTS",
+  "source": {
+    "run_id": 45013135894,
+    "job_id": 137179614187,
+    "commit": "7e984e01227a23cb886f7d9c4a2e17277d09c228",
+    "paper_doi": "10.1111/nph.70356",
+    "version_doi": "10.5281/zenodo.15644955",
+    "archive_verified_digest": "md5:ea198a76d60cdf412638c77e6e0e3d80",
+    "verified_normalized_population_mother_overlap": 181,
+    "source_state": "verified_descriptive"
+  },
+  "source_v23_strata": {
+    "P1_sex_allocation_tertile_1": {
+      "n_complete": 20,
+      "realized_G_min": 0.00334271,
+      "realized_G_max": 0.22394634,
+      "mean_total_fitness_scenario_0": 242.66964285,
+      "mean_total_fitness_scenario_1": 182.77678572,
+      "mean_paired_delta_1_minus_0": -59.89285713,
+      "fraction_paired_delta_negative": 0.5
+    },
+    "P1_sex_allocation_tertile_2": {
+      "n_complete": 20,
+      "realized_G_min": 0.23026745,
+      "realized_G_max": 0.60068066,
+      "mean_total_fitness_scenario_0": 168.95095238,
+      "mean_total_fitness_scenario_1": 109.92928572,
+      "mean_paired_delta_1_minus_0": -59.02166667,
+      "fraction_paired_delta_negative": 0.8
+    },
+    "P1_sex_allocation_tertile_3": {
+      "n_complete": 20,
+      "realized_G_min": 0.61336813,
+      "realized_G_max": 0.99939246,
+      "mean_total_fitness_scenario_0": 178.17940476,
+      "mean_total_fitness_scenario_1": 139.75773809,
+      "mean_paired_delta_1_minus_0": -38.42166667,
+      "fraction_paired_delta_negative": 0.65
+    },
+    "P2_sex_allocation_tertile_1": {
+      "n_complete": 21,
+      "realized_G_min": 0,
+      "realized_G_max": 0.18317337,
+      "mean_total_fitness_scenario_0": 254.91694494,
+      "mean_total_fitness_scenario_1": 169.54972171,
+      "mean_paired_delta_1_minus_0": -85.36722323,
+      "fraction_paired_delta_negative": 0.42857143
+    },
+    "P2_sex_allocation_tertile_2": {
+      "n_complete": 20,
+      "realized_G_min": 0.18454374,
+      "realized_G_max": 0.66983463,
+      "mean_total_fitness_scenario_0": 181.74428391,
+      "mean_total_fitness_scenario_1": 98.92261724,
+      "mean_paired_delta_1_minus_0": -82.82166667,
+      "fraction_paired_delta_negative": 0.6
+    },
+    "P2_sex_allocation_tertile_3": {
+      "n_complete": 20,
+      "realized_G_min": 0.67768635,
+      "realized_G_max": 1,
+      "mean_total_fitness_scenario_0": 200.89292388,
+      "mean_total_fitness_scenario_1": 179.70625721,
+      "mean_paired_delta_1_minus_0": -21.18666667,
+      "fraction_paired_delta_negative": 0.65
+    },
+    "P3_sex_allocation_tertile_1": {
+      "n_complete": 20,
+      "realized_G_min": 0,
+      "realized_G_max": 0.22060677,
+      "mean_total_fitness_scenario_0": 197.52909091,
+      "mean_total_fitness_scenario_1": 153.55,
+      "mean_paired_delta_1_minus_0": -43.97909091,
+      "fraction_paired_delta_negative": 0.5
+    },
+    "P3_sex_allocation_tertile_2": {
+      "n_complete": 20,
+      "realized_G_min": 0.22086246,
+      "realized_G_max": 0.63096758,
+      "mean_total_fitness_scenario_0": 240.27063851,
+      "mean_total_fitness_scenario_1": 174.50635282,
+      "mean_paired_delta_1_minus_0": -65.76428569,
+      "fraction_paired_delta_negative": 0.75
+    },
+    "P3_sex_allocation_tertile_3": {
+      "n_complete": 19,
+      "realized_G_min": 0.63207934,
+      "realized_G_max": 1,
+      "mean_total_fitness_scenario_0": 220.15700997,
+      "mean_total_fitness_scenario_1": 184.58157135,
+      "mean_paired_delta_1_minus_0": -35.57543862,
+      "fraction_paired_delta_negative": 0.73684211
+    }
+  },
+  "results": {
+    "populations": {
+      "P1": {
+        "n_complete": [
+          20,
+          20,
+          20
+        ],
+        "relative_loss_percent": [
+          24.68081975,
+          34.93420181,
+          21.56347235
+        ],
+        "mean_absolute_loss": [
+          59.89285713,
+          59.02166666,
+          38.42166667
+        ],
+        "middle_minus_mean_tail_relative_loss_pp": 11.81205576,
+        "middle_minus_larger_tail_relative_loss_pp": 10.25338206,
+        "tail_mean_minus_middle_at_ID0": 41.47357143,
+        "tail_mean_minus_middle_at_ID1": 51.33797619,
+        "increase_tail_advantage": 9.86440476,
+        "rank_ID0": [
+          1,
+          3,
+          2
+        ],
+        "rank_ID1": [
+          1,
+          3,
+          2
+        ]
+      },
+      "P2": {
+        "n_complete": [
+          21,
+          20,
+          20
+        ],
+        "relative_loss_percent": [
+          33.48824977,
+          45.57043825,
+          10.54624835
+        ],
+        "mean_absolute_loss": [
+          85.36722323,
+          82.82166667,
+          21.18666667
+        ],
+        "middle_minus_mean_tail_relative_loss_pp": 23.55318919,
+        "middle_minus_larger_tail_relative_loss_pp": 12.08218848,
+        "tail_mean_minus_middle_at_ID0": 46.1606505,
+        "tail_mean_minus_middle_at_ID1": 75.70537222,
+        "increase_tail_advantage": 29.54472172,
+        "rank_ID0": [
+          1,
+          3,
+          2
+        ],
+        "rank_ID1": [
+          3,
+          1,
+          2
+        ]
+      },
+      "P3": {
+        "n_complete": [
+          20,
+          20,
+          19
+        ],
+        "relative_loss_percent": [
+          22.26461465,
+          27.3709206,
+          16.15912145
+        ],
+        "mean_absolute_loss": [
+          43.97909091,
+          65.76428569,
+          35.57543862
+        ],
+        "middle_minus_mean_tail_relative_loss_pp": 8.15905255,
+        "middle_minus_larger_tail_relative_loss_pp": 5.10630595,
+        "tail_mean_minus_middle_at_ID0": -31.42758807,
+        "tail_mean_minus_middle_at_ID1": -5.44056714,
+        "increase_tail_advantage": 25.98702092,
+        "rank_ID0": [
+          2,
+          3,
+          1
+        ],
+        "rank_ID1": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    "complete_pairs": 180,
+    "middle_relative_loss_exceeds_both_tails_populations": 3,
+    "mean_middle_minus_mean_tail_relative_loss_pp": 14.50809917,
+    "mean_increase_tail_advantage": 21.7987158,
+    "leave_one_population_out_mean_middle_minus_mean_tail_relative_loss_pp": [
+      15.85612087,
+      9.98555415,
+      17.68262248
+    ],
+    "rank_order_changed_populations": 2
+  },
+  "interpretation_limits": [
+    "New arithmetic on nine verified V23 group summaries, not an independent raw-data fit.",
+    "Relative loss is the ratio of group means, not the mean of individual loss ratios.",
+    "Equal weight to lower and upper tertile means; population summaries are descriptive, not independent evolutionary replicates.",
+    "ID=1 is an assumed extreme inbreeding depression scenario, not observed offspring survival.",
+    "Realized_G tertiles are ranks, not fixed female/male morphs or randomized sex allocation; biomass confounding and alternative phenotype definition need testing.",
+    "Original 2025 paper already reports size-dependent disruptive selection; no claim to discover that mechanism."
+  ]
+}
