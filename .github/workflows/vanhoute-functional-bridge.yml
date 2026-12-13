@@ -1,0 +1,30 @@
+name: van Houte original-data bridge
+on:
+  pull_request:
+    paths:
+      - 'analysis/vanhoute_sorting_local_adaptation_bridge_20261213.py'
+      - 'analysis/padfield_sorting_bridge_20261213.py'
+      - '.github/workflows/vanhoute-functional-bridge.yml'
+  push:
+    branches: ['analysis/functional-sorting-bridge-20261213']
+    paths:
+      - 'analysis/vanhoute_sorting_local_adaptation_bridge_20261213.py'
+      - 'analysis/padfield_sorting_bridge_20261213.py'
+      - '.github/workflows/vanhoute-functional-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce original-data comparison
+        run: python analysis/vanhoute_sorting_local_adaptation_bridge_20261213.py > vanhoute_bridge_result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vanhoute-original-data-bridge
+          path: vanhoute_bridge_result.json
+          if-no-files-found: error
