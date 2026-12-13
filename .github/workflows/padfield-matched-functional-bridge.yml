@@ -24,6 +24,7 @@ jobs:
           python analysis/padfield_sorting_bridge_20261213.py > padfield_sorting_result.json
           python analysis/padfield_mixing_bridge_20261213.py > padfield_mixing_result.json
           python analysis/padfield_matched_predictive_bridge_20261213.py > padfield_matched_result.json
+          python analysis/padfield_cross_assay_rank_bridge_20261213.py > padfield_rank_result.json
       - uses: actions/upload-artifact@v4
         with:
           name: padfield-matched-bridge
