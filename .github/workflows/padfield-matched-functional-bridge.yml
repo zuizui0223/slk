@@ -1,0 +1,32 @@
+name: Padfield matched functional bridge
+on:
+  pull_request:
+    paths:
+      - 'analysis/padfield_*_20261213.py'
+      - '.github/workflows/padfield-matched-functional-bridge.yml'
+  push:
+    branches: ['analysis/functional-sorting-bridge-20261213']
+    paths:
+      - 'analysis/padfield_*_20261213.py'
+      - '.github/workflows/padfield-matched-functional-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned original data and replay
+        run: |
+          python analysis/padfield_sorting_bridge_20261213.py > padfield_sorting_result.json
+          python analysis/padfield_mixing_bridge_20261213.py > padfield_mixing_result.json
+          python analysis/padfield_matched_predictive_bridge_20261213.py > padfield_matched_result.json
+          python analysis/padfield_cross_assay_rank_bridge_20261213.py > padfield_rank_result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: padfield-matched-bridge
+          path: padfield_*_result.json
+          if-no-files-found: error
